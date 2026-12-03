@@ -1,15 +1,12 @@
 
--- DINNERBONE EFFECT
--- LocalScript inside StarterPlayerScripts
+-- DINNERBONE WALKING EFFECT
 
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
-local function flipCharacter(character)
+local function applyDinnerbone(character)
     local humanoid = character:WaitForChild("Humanoid")
     local root = character:WaitForChild("HumanoidRootPart")
-
-    humanoid.HipHeight = 0
 
     local attachment = Instance.new("Attachment")
     attachment.Name = "DinnerboneAttachment"
@@ -19,13 +16,15 @@ local function flipCharacter(character)
     align.Name = "DinnerboneRotation"
     align.Mode = Enum.OrientationAlignmentMode.OneAttachment
     align.Attachment0 = attachment
-    align.RigidityEnabled = true
-    align.CFrame = CFrame.Angles(0, 0, math.pi)
+    align.RigidityEnabled = false
+    align.Responsiveness = 15
+    align.MaxTorque = 100000
+    align.CFrame = CFrame.Angles(math.pi, 0, 0)
     align.Parent = root
 end
 
 if player.Character then
-    flipCharacter(player.Character)
+    applyDinnerbone(player.Character)
 end
 
-player.CharacterAdded:Connect(flipCharacter)
+player.CharacterAdded:Connect(applyDinnerbone)
